@@ -1,0 +1,50 @@
+@import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
+@import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Mona12", sans-serif;
+}
+ul,
+li {
+  list-style: none;
+}
+img {
+  width: 100%;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: #333;
+}
+/* section */
+.inner {
+  padding: 80px 160px;
+}
+:root {
+  /* Color styles */
+  --black: rgba(35, 35, 35, 1);
+  --bg: rgba(245, 247, 250, 1);
+  --main_bg: rgba(137, 169, 204, 1);
+  --gray: rgba(154, 154, 154, 1);
+  --black: rgba(31, 31, 31, 1);
+  --white: rgba(245, 245, 245, 1);
+  --text: rgba(47, 52, 58, 1);
+  --subtext: rgba(112, 121, 133, 1);
+  --p--light: rgba(200, 216, 232, 1);
+  --p--main: rgba(143, 168, 196, 1);
+  --p--dark: rgba(95, 134, 181, 1);
+  --p--bg: rgba(248, 250, 253, 1);
+
+  /* Text-size styles */
+  --title: clamp(40px, 4vw, 60px);
+  --subtitle: clamp(24px, 4vw, 26px);
+  --main: clamp(100px, 4vw, 150px);
+  --desc: clamp(18px, 4vw, 22px) ;
+  
+  /* Effect styles */ 
+  --card: 5px 5px 0px
+    rgba(0, 0, 0, 0.25);
+}
