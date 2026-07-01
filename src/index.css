@@ -1,5 +1,6 @@
 @import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
 @import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
+@import url(./styles/Responsive.css);
 
 * {
   margin: 0;
@@ -21,7 +22,13 @@ a {
 }
 /* section */
 .inner {
-  padding: 80px 160px;
+  position: relative;
+  max-width: 1400px;
+  width: 95%;
+  margin: 80px auto;
+}
+body {
+  background-color: var(--bg);
 }
 :root {
   /* Color styles */
@@ -39,12 +46,19 @@ a {
   --p--bg: rgba(248, 250, 253, 1);
 
   /* Text-size styles */
-  --title: clamp(40px, 4vw, 60px);
-  --subtitle: clamp(24px, 4vw, 26px);
-  --main: clamp(100px, 4vw, 150px);
-  --desc: clamp(18px, 4vw, 22px) ;
-  
-  /* Effect styles */ 
-  --card: 5px 5px 0px
-    rgba(0, 0, 0, 0.25);
+  --main: clamp(60px, 4vw, 150px);
+  --title: clamp(30px, 4vw, 60px);
+  --subtitle: clamp(20px, 2vw, 26px);
+  --title2: clamp(26px, 2vw, 45px);
+  --desc: clamp(12px, 2vw, 18px);
+
+  /* Effect styles */
+  --card: 5px 5px 0px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  color: var(--p--dark);
+  font-weight: 700;
+  line-height: 146.244%; /* 87.746px */
+  letter-spacing: 3px;
 }

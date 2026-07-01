@@ -11,18 +11,15 @@
   z-index: 999;
 }
 .header nav {
-  width: 50%;
   display: flex;
   justify-content: flex-end;
-  gap: 10%;
+  gap: 5%;
 }
 
 .header nav a {
-  color: var(--p-bg, #f8fafd);
+  color: var(--p--bg);
   text-align: center;
-  font-family: "Mona12", sans-serif;
   font-size: var(--subtitle);
-  font-style: normal;
   font-weight: 400;
   letter-spacing: 1.9px;
 }

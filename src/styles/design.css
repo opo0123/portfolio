@@ -1,0 +1,126 @@
+/* styles.css */
+.portfolio {
+  width: 100%;
+}
+
+/* Header */
+.portfolio-heading {
+  color: var(--p--dark);
+  font-weight: 700;
+  line-height: 146.244%; /* 87.746px */
+  letter-spacing: 3px;
+}
+
+/* Section */
+.section-label {
+  font-size: var(--subtitle);
+  font-weight: 600;
+  color: var(--p--main);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 20px 0 20px;
+}
+.portfolio-section:nth-of-type(2) .section-label {
+  margin: 150px 0 20px;
+}
+/* Project rows */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+.project-row {
+  display: flex;
+  gap: 60px;
+}
+
+.project-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.project-thumb-wrap {
+  flex: 0 0 55%;
+  min-width: 0;
+}
+
+.project-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-index {
+  color: var(--p--dark);
+  font-size: var(--title2);
+  font-weight: 700;
+  line-height: 146.244%; /* 73.122px */
+  letter-spacing: 2.5px;
+}
+
+.project-title {
+  color: var(--text);
+  font-size: var(--title2);
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  word-break: keep-all;
+}
+
+.project-period {
+  color: var(--gray);
+  font-size: clamp(12px, 1vw, 16px);
+  margin: 20px 0;
+}
+
+.project-description {
+  color: var(--text);
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.project-cta {
+  text-align: center;
+  padding: 8px 12px;
+  border: 1px solid var(--p--main);
+  font-size: clamp(10px, 1vw, 14px);
+  color: var(--subtext);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.project-cta:hover {
+  color: #fff;
+}
+
+/* Thumbnails — plain image area */
+.thumb {
+  position: relative;
+}
+.thumb-images {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.thumb-img {
+  width: calc(50% - 10px);
+  height: auto;
+  max-height: 700px;
+  object-fit: contain;
+  min-width: 0;
+}
+.thumb-images .thumb-img:only-child {
+  width: 100%;
+}
+/* Responsive */
+@media (max-width: 900px) {
+  .project-row,
+  .project-row.reverse {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .project-thumb-wrap {
+    flex: none;
+  }
+}

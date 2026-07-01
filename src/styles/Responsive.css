@@ -1,0 +1,65 @@
+@media (max-width: 900px) {
+  .inner {
+    max-width: 90%;
+  }
+  .header {
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+  .header nav {
+    max-width: none;
+    gap: 20px;
+  }
+
+  .header nav a {
+    font-size: clamp(12px, 2vw, 16px);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  
+  .profile-right,
+  .profile-item,
+  .profile-content {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .profile-content p {
+    max-width: 100%;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .profile-content {
+    overflow: hidden;
+  }
+    .profile-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  
+  }
+
+  .profile-left {
+    width: 100%;
+  }
+
+  .profile-left img {
+    width: 220px;
+  }
+
+  #uxui-works .card-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  #uxui-works .card {
+    min-width: 0;
+  }
+}
+@media (max-width: 650px) {
+  .inner {
+    width: 85%;
+  }
+}
+@media (max-width: 450px) {
+  .inner {
+    width: 80%;
+  }
+}

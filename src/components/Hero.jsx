@@ -16,7 +16,7 @@ function Hero() {
           </div>
 
           <p className="scroll">
-            SCROLL <i class="fa-solid fa-arrow-right"></i>
+            SCROLL <i className="fa-solid fa-arrow-right"></i>
           </p>
         </div>
       </section>

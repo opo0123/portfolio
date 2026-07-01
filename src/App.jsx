@@ -1,12 +1,11 @@
 import About from "./components/About";
-import AiTools from "./components/AiTools";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import Skills from "./components/Skills";
-import Works from "./components/Works";
- 
+import Design from "./components/Design.jsx";
+import Works from "./components/Works.jsx";
+
 function App() {
   return (
     <>
@@ -16,12 +15,10 @@ function App() {
       <Hero />
       {/* 소개 */}
       <About />
-      {/* 스킬 */}
-      <Skills />
       {/* 작업 영역 */}
       <Works />
-      {/* Ai도구 활용 */}
-      <AiTools />
+      {/* 작업 영역 */}
+      <Design />
       {/* contact */}
       <Contact />
       {/* 하단 */}

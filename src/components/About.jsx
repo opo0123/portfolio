@@ -12,7 +12,7 @@ function About() {
     "ChatGPT",
     "Claude",
     "Gemini",
-    "Devin",
+    "Deevid",
   ];
   return (
     <>
@@ -32,12 +32,12 @@ function About() {
                 <ul>
                   <li>
                     <p>
-                      <i class="fa-regular fa-envelope"></i>ayl6n5@gmail.com
+                      <i className="fa-regular fa-envelope"></i>ayl6n5@gmail.com
                     </p>
                   </li>
                   <li>
                     <p>
-                      <i class="fa-solid fa-mobile-screen-button"></i>
+                      <i className="fa-solid fa-mobile-screen-button"></i>
                       010-2070-6722
                     </p>
                   </li>
@@ -48,25 +48,26 @@ function About() {
             <div className="profile-right">
               <ProfileItem title="Education">
                 <p>
-                  영진전문대학교 반려동물학과 졸업<span>2024.03~2026.02</span>
+                  영진전문대학교 반려동물학과 졸업<span>(2024.03~2026.02)</span>
                 </p>
 
                 <p>
-                  대일 검정고시 고졸 합격<span>2023.08</span>
+                  대입 검정고시 고졸 합격<span>(2023.08)</span>
                 </p>
               </ProfileItem>
 
               <ProfileItem title="Experience">
                 <p>그린컴퓨터아트학원</p>
                 <p>
-                  디지털디자인 AI 도구 활용 사용자 중심 UI/UX 디자인 및
-                  프론트타이핑<span>2026.03~2026.07</span>
+                  (디지털디자인) AI 도구 활용 사용자 중심 
+                  UI/UX 디자인 및 프로토타이핑 (FIgma, ChatGPT)
+                  <span>(2026.03~2026.07)</span>
                 </p>
 
                 <p>강남 그린컴퓨터아카데미</p>
                 <p>
-                  ChatGPT-Claude를 활용한 AI 웹 퍼블리싱 입문: HTML/CSS 실전
-                  기초<span>2026.03~2026.04</span>
+                  ChatGPT·Claude를 활용한 AI 웹 퍼블리싱 입문: 
+                  HTML/CSS 실전 기초<span>(2026.03~2026.04)</span>
                 </p>
               </ProfileItem>
 
@@ -84,12 +85,11 @@ function About() {
     </>
   );
 }
-
 function ProfileItem({ title, children }) {
   return (
     <div className="profile-item">
       <h3>
-        <i class="fa-regular fa-folder-open"></i> {title}
+        <i className="fa-regular fa-folder-open"></i> {title}
       </h3>
       <div className="profile-content">{children}</div>
     </div>

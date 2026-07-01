@@ -1,42 +1,106 @@
-#works h2 {
-  font-size: 40px;
-  margin-bottom: 50px;
+h1 {
+  margin-bottom: 20px;
 }
-
 .card-wrap {
   display: grid;
-
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-
-  gap: 30px;
+  /* grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 50px;
 }
 
 .card {
-  background: white;
-
-  border-radius: 20px;
-
+  max-width: 720px;
+  width: 100%;
+  position: relative;
+  background: #f8fafd;
   overflow: hidden;
-
-  transition: 0.3s;
-
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--card);
 }
 
-.card:hover {
-  transform: translateY(-10px);
+.card::before {
+  content: "Project 01";
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 20px;
+  background: var(--p--main);
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.card:nth-of-type(2)::before {
+  content: "Project 02";
+}
+.card:nth-of-type(3)::before {
+  content: "Project 03";
+}
+.card::after {
+  content: "×";
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 20px;
+  background: var(--p--main);
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 1px;
 }
 
 .card img {
-  height: 220px;
   object-fit: cover;
 }
 
 .card h3 {
-  padding: 20px 20px 10px;
+  padding: 24px 32px 8px;
+  color: var(--text);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .card p {
-  padding: 0 20px 20px;
-  color: #666;
+  padding: 0 32px;
+  color: var(--text);
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.5;
+}
+
+.card p:nth-of-type(1) {
+  color: var(--gray);
+  font-size: clamp(12px, 1vw, 16px);
+  margin-bottom: 12px;
+}
+
+.card p:nth-of-type(2) {
+  margin-bottom: 12px;
+}
+.card p:nth-of-type(3) {
+  color: var(--gray);
+  font-size: clamp(12px, 1vw, 16px);
+}
+
+.work-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 32px 28px;
+  margin-top: 0;
+}
+
+.work-link {
+  padding: 7px 14px;
+  border: 1px solid var(--p--main);
+  color: var(--p--main);
+  background: transparent;
+  text-decoration: none;
+  font-size: clamp(11px, 0.9vw, 14px);
+  transition: 0.3s;
+}
+
+.work-link:hover {
+  background: var(--p--main);
+  color: #fff;
 }
