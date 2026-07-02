@@ -50,9 +50,31 @@ export default function CardCoverflow() {
 
   const goPrev = () => setActive((i) => Math.max(0, i - 1));
   const goNext = () => setActive((i) => Math.min(CARDS.length - 1, i + 1));
-
   return (
     <div className="cf-wrap">
+      {/* Background Objects */}
+      <div className="cf-bg">
+        <div className="cf-glow cf-glow-br"></div>
+
+        <div className="cf-star cf-star1"></div>
+        <div className="cf-star cf-star2"></div>
+        <div className="cf-star cf-star3"></div>
+        <div className="cf-star cf-star4"></div>
+        <div className="cf-star cf-star5"></div>
+
+        <div className="cf-meteor cf-meteor1"></div>
+        <div className="cf-meteor cf-meteor2"></div>
+
+        <div className="cf-purple-glow"></div>
+        <div className="cf-purple-planet"></div>
+
+        <div className="cf-purple-star ps1"></div>
+        <div className="cf-purple-star ps2"></div>
+        <div className="cf-purple-star ps3"></div>
+
+        <div className="cf-purple-meteor"></div>
+      </div>
+
       <div className="inner">
         <div className="cf-header">
           <h1 className="cf-title">Cards</h1>

@@ -58,3 +58,528 @@
   bottom: 100px;
   right: 0;
 }
+
+/* bg */
+.hero {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-background {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      circle at 15% 70%,
+      rgba(210, 170, 255, 0.35),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 80% 45%,
+      rgba(120, 200, 255, 0.25),
+      transparent 28%
+    ),
+    #8faed0;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.maintxt {
+  position: relative;
+  z-index: 5;
+  justify-content: center;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.maintxt h1 {
+  color: var(--white, #f5f5f5);
+  font-size: var(--main);
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: 25px;
+  line-height: 1.2;
+  overflow: visible;
+}
+
+.space-objects,
+.nebula {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.small-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: twinkle 2s infinite alternate;
+}
+
+.big-star {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0.9;
+  animation: shine 1.8s infinite alternate;
+}
+
+.big-star::before,
+.big-star::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.big-star::before {
+  width: 2px;
+  height: 14px;
+}
+
+.big-star::after {
+  width: 14px;
+  height: 2px;
+}
+
+/* ---------------- 행성 ---------------- */
+
+.planet {
+  position: absolute;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* 행성 크기 */
+
+.planet1 {
+  width: 90px;
+  height: 90px;
+  left: 12%;
+  top: 24%;
+}
+
+.planet2 {
+  width: 48px;
+  height: 48px;
+  right: 13%;
+  top: 28%;
+}
+
+.planet3 {
+  width: 38px;
+  height: 38px;
+  right: 20%;
+  bottom: 17%;
+}
+
+/* ---------------- 행성 본체 ---------------- */
+
+.planet-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 2;
+
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ffffff 0%,
+    #d9e6ff 20%,
+    #9bb8ec 60%,
+    #7293cf 100%
+  );
+
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.18);
+}
+
+/* ---------------- 뒤 고리 ---------------- */
+
+.ring-back,
+.ring-front {
+  position: absolute;
+  width: 150%;
+  height: 34%;
+  left: -25%;
+  top: 34%;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+}
+
+.ring-back {
+  z-index: 1;
+  border-top: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.ring-front {
+  z-index: 3;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ---------------- 둥둥 ---------------- */
+
+@keyframes float {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-12px);
+  }
+}
+
+.planet1 {
+  width: 90px;
+  height: 90px;
+  left: 12%;
+  top: 24%;
+}
+
+.planet2 {
+  width: 48px;
+  height: 48px;
+  right: 13%;
+  top: 28%;
+  animation-delay: 0.6s;
+}
+
+.planet3 {
+  width: 38px;
+  height: 38px;
+  right: 20%;
+  bottom: 17%;
+  animation-delay: 1s;
+}
+
+.meteor {
+  position: absolute;
+  width: 140px;
+  height: 2px;
+  border-radius: 50px;
+
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.4),
+    #fff
+  );
+
+  filter: drop-shadow(0 0 6px #fff);
+
+  animation: meteor 7s linear infinite;
+}
+
+.meteor1 {
+  top: -10%;
+  left: 65%;
+  animation-delay: 0s;
+}
+
+.meteor2 {
+  top: -20%;
+  left: 20%;
+  animation-delay: 3.5s;
+}
+
+@keyframes meteor {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(135deg);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-500px, 500px) rotate(135deg);
+  }
+}
+
+.maintxt h1 span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: titleUp 0.6s ease forwards;
+}
+
+@keyframes titleUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes shine {
+  from {
+    opacity: 0.3;
+    transform: scale(0.8) rotate(0deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.3) rotate(45deg);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes meteorMove {
+  from {
+    transform: translate(0, 0) rotate(-35deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translate(350px, 220px) rotate(-35deg);
+    opacity: 0;
+  }
+}
+.small-star1 {
+  top: 12%;
+  left: 10%;
+}
+.small-star2 {
+  top: 18%;
+  left: 25%;
+}
+.small-star3 {
+  top: 30%;
+  left: 18%;
+}
+.small-star4 {
+  top: 40%;
+  left: 35%;
+}
+.small-star5 {
+  top: 60%;
+  left: 20%;
+}
+.small-star6 {
+  top: 75%;
+  left: 12%;
+}
+.small-star7 {
+  top: 82%;
+  left: 30%;
+}
+.small-star8 {
+  top: 15%;
+  left: 50%;
+}
+.small-star9 {
+  top: 28%;
+  left: 58%;
+}
+.small-star10 {
+  top: 45%;
+  left: 65%;
+}
+.small-star11 {
+  top: 70%;
+  left: 55%;
+}
+.small-star12 {
+  top: 86%;
+  left: 70%;
+}
+.small-star13 {
+  top: 20%;
+  left: 78%;
+}
+.small-star14 {
+  top: 35%;
+  left: 88%;
+}
+.small-star15 {
+  top: 58%;
+  left: 82%;
+}
+.small-star16 {
+  top: 76%;
+  left: 92%;
+}
+.small-star17 {
+  top: 10%;
+  left: 90%;
+}
+.small-star18 {
+  top: 52%;
+  left: 10%;
+}
+.small-star19 {
+  top: 66%;
+  left: 40%;
+}
+.small-star20 {
+  top: 22%;
+  left: 42%;
+}
+.small-star21 {
+  top: 38%;
+  left: 75%;
+}
+.small-star22 {
+  top: 80%;
+  left: 48%;
+}
+.small-star23 {
+  top: 90%;
+  left: 18%;
+}
+.small-star24 {
+  top: 8%;
+  left: 33%;
+}
+.small-star25 {
+  top: 47%;
+  left: 92%;
+}
+.small-star26 {
+  top: 64%;
+  left: 73%;
+}
+.small-star27 {
+  top: 73%;
+  left: 6%;
+}
+.small-star28 {
+  top: 33%;
+  left: 5%;
+}
+.small-star29 {
+  top: 17%;
+  left: 68%;
+}
+.small-star30 {
+  top: 88%;
+  left: 85%;
+}
+.small-star31 {
+  top: 55%;
+  left: 33%;
+}
+.small-star32 {
+  top: 25%;
+  left: 72%;
+}
+.small-star33 {
+  top: 13%;
+  left: 15%;
+}
+.small-star34 {
+  top: 44%;
+  left: 48%;
+}
+.small-star35 {
+  top: 62%;
+  left: 62%;
+}
+.small-star36 {
+  top: 77%;
+  left: 78%;
+}
+.small-star37 {
+  top: 91%;
+  left: 58%;
+}
+.small-star38 {
+  top: 6%;
+  left: 45%;
+}
+.small-star39 {
+  top: 36%;
+  left: 28%;
+}
+.small-star40 {
+  top: 69%;
+  left: 88%;
+}
+.small-star41 {
+  top: 84%;
+  left: 8%;
+}
+.small-star42 {
+  top: 24%;
+  left: 94%;
+}
+.small-star43 {
+  top: 50%;
+  left: 76%;
+}
+.small-star44 {
+  top: 72%;
+  left: 25%;
+}
+.small-star45 {
+  top: 93%;
+  left: 40%;
+}
+
+.big-star1 {
+  top: 25%;
+  left: 62%;
+}
+.big-star2 {
+  top: 48%;
+  left: 16%;
+}
+.big-star3 {
+  top: 65%;
+  left: 80%;
+}
+.big-star4 {
+  top: 18%;
+  left: 42%;
+}
+.big-star5 {
+  top: 35%;
+  left: 90%;
+}
+.big-star6 {
+  top: 78%;
+  left: 67%;
+}
+.big-star7 {
+  top: 55%;
+  left: 50%;
+}
+.big-star8 {
+  top: 88%;
+  left: 28%;
+}

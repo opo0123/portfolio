@@ -1,5 +1,8 @@
 .cf-wrap {
   width: 100%;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
 }
 
 /* ---------- Stage ---------- */
@@ -176,5 +179,280 @@
     width: 32px;
     height: 32px;
     font-size: 17px;
+  }
+}
+
+/*  */
+.cf-wrap .inner {
+  position: relative;
+  z-index: 2;
+}
+
+.cf-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 오른쪽 아래 글로우 */
+.cf-glow-br {
+  position: absolute;
+  right: -180px;
+  bottom: -180px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(77, 220, 255, 0.35),
+    rgba(77, 220, 255, 0)
+  );
+  filter: blur(80px);
+  opacity: 0.8;
+}
+
+/* 떠다니는 별 */
+.cf-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.65;
+  box-shadow: 0 0 10px rgba(90, 190, 255, 0.9);
+  animation: cfFloatStar 4s ease-in-out infinite;
+}
+
+.cf-star1 {
+  right: 12%;
+  bottom: 22%;
+}
+
+.cf-star2 {
+  right: 20%;
+  bottom: 34%;
+  animation-delay: 0.5s;
+}
+
+.cf-star3 {
+  right: 7%;
+  bottom: 45%;
+  animation-delay: 1s;
+}
+
+.cf-star4 {
+  right: 28%;
+  bottom: 18%;
+  animation-delay: 1.5s;
+}
+
+.cf-star5 {
+  right: 15%;
+  bottom: 10%;
+  animation-delay: 2s;
+}
+
+@keyframes cfFloatStar {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: translateY(-10px) scale(1.4);
+    opacity: 1;
+  }
+}
+
+/* 오른쪽 대각선 위 → 왼쪽 대각선 아래 별똥별 */
+.cf-meteor {
+  position: absolute;
+  width: 280px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    #9eeeff 45%,
+    #ffffff
+  );
+  opacity: 0;
+  transform: rotate(145deg);
+}
+
+.cf-meteor1 {
+  right: -40px;
+  top: 18%;
+  animation: cfMeteorFall 5s linear infinite;
+}
+
+.cf-meteor2 {
+  right: 8%;
+  top: 32%;
+  animation: cfMeteorFall 7s linear infinite;
+  animation-delay: 1.5s;
+}
+
+@keyframes cfMeteorFall {
+  0% {
+    transform: translate(0, 0) rotate(145deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translate(-520px, 360px) rotate(145deg);
+    opacity: 0;
+  }
+}
+
+/* ===========================
+   LEFT TOP PURPLE OBJECT
+=========================== */
+
+/* 보라 글로우 */
+.cf-purple-glow {
+  position: absolute;
+
+  left: -220px;
+  top: -180px;
+
+  width: 620px;
+  height: 620px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(184, 110, 255, 0.35) 0%,
+    rgba(140, 90, 255, 0.18) 45%,
+    rgba(184, 110, 255, 0) 75%
+  );
+
+  filter: blur(90px);
+  opacity: 0.8;
+}
+
+/* 행성 */
+.cf-purple-planet {
+  position: absolute;
+
+  left: 60px;
+  top: 70px;
+
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(circle at 30% 30%, #ffd6ff, #bb7cff 45%, #6d47ff);
+
+  opacity: 0.22;
+
+  animation: purpleFloat 8s ease-in-out infinite;
+}
+
+@keyframes purpleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* 별 */
+.cf-purple-star {
+  position: absolute;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+  background: #fff;
+
+  box-shadow:
+    0 0 10px #ffb4ff,
+    0 0 20px #9a63ff;
+
+  animation: purpleTwinkle 3s ease-in-out infinite;
+}
+
+.ps1 {
+  left: 220px;
+  top: 80px;
+}
+
+.ps2 {
+  left: 120px;
+  top: 200px;
+  animation-delay: 0.8s;
+}
+
+.ps3 {
+  left: 320px;
+  top: 160px;
+  animation-delay: 1.5s;
+}
+
+@keyframes purpleTwinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(1.7);
+    opacity: 1;
+  }
+}
+
+/* 별똥별 */
+.cf-purple-meteor {
+  position: absolute;
+
+  left: 200px;
+  top: 120px;
+
+  width: 260px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    #d6a5ff 45%,
+    #ffffff
+  );
+
+  transform: rotate(145deg);
+
+  animation: purpleMeteor 5s linear infinite;
+}
+
+@keyframes purpleMeteor {
+  0% {
+    transform: translate(300px, -180px) rotate(145deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-250px, 260px) rotate(145deg);
+    opacity: 0;
   }
 }

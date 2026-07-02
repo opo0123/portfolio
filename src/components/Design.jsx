@@ -1,5 +1,5 @@
 // Portfolio.jsx
-import React from "react";
+import React, { useEffect } from "react";
 import { pageProjects, brandingProjects } from "../data/designData";
 import "../styles/design.css";
 
@@ -27,7 +27,7 @@ function Thumbnail({ project }) {
 
 function ProjectRow({ project, reverse }) {
   return (
-    <div className={`project-row ${reverse ? "reverse" : ""}`}>
+    <div className={`project-row reveal ${reverse ? "reverse" : ""}`}>
       <div className="project-thumb-wrap">
         <Thumbnail project={project} />
       </div>
@@ -37,9 +37,11 @@ function ProjectRow({ project, reverse }) {
         <h3 className="project-title">{project.title}</h3>
         <p className="project-period">{project.period}</p>
         <p className="project-period">{project.category}</p>
+
         {project.description && (
           <p className="project-description">{project.description}</p>
         )}
+
         {project.ctaLabel && (
           <div className="project-cta-wrap">
             {(Array.isArray(project.ctaLabel)
@@ -68,15 +70,70 @@ function ProjectRow({ project, reverse }) {
 }
 
 export default function Portfolio() {
+  useEffect(() => {
+    const items = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+      },
+    );
+
+    items.forEach((item) => observer.observe(item));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="portfolio">
+      <div className="design-bg-object object-01"></div>
+      <div className="design-bg-object object-02"></div>
+      <div className="design-bg-object object-03"></div>
+
+      <div className="design-bg-ring ring-01"></div>
+      <div className="design-bg-ring ring-02"></div>
+
+      <div className="bg-orb orb1"></div>
+      <div className="bg-orb orb2"></div>
+      <div className="bg-orb orb3"></div>
+      <div className="bg-orb orb4"></div>
+      <div className="bg-orb orb5"></div>
+      <div className="bg-orb orb6"></div>
+      <div className="bg-orb orb7"></div>
+      <div className="bg-orb orb8"></div>
+      <div className="bg-orb orb9"></div>
+      <div className="bg-orb orb10"></div>
+      <div className="bg-orb orb11"></div>
+
+      <div className="aurora-line line-a"></div>
+      <div className="aurora-line line-b"></div>
+
+      <div className="sparkle s1"></div>
+      <div className="sparkle s2"></div>
+      <div className="sparkle s3"></div>
+      <div className="sparkle s4"></div>
+      <div className="sparkle s5"></div>
+      <div className="sparkle s6"></div>
+      <div className="bg-orb orb7"></div>
+      <div className="bg-orb orb8"></div>
+      <div className="bg-orb orb9"></div>
+      <div className="bg-orb orb10"></div>
+      <div className="bg-orb orb11"></div>
+
       <div className="inner">
-        <header className="portfolio-header">
+        <header className="portfolio-header reveal">
           <h1 className="portfolio-heading">▶ Design</h1>
         </header>
 
         <div className="portfolio-section">
-          <p className="section-label">Page</p>
+          <p className="section-label reveal">Page</p>
           <div className="project-list">
             {pageProjects.map((project, i) => (
               <ProjectRow
@@ -89,7 +146,7 @@ export default function Portfolio() {
         </div>
 
         <div className="portfolio-section">
-          <p className="section-label">Branding</p>
+          <p className="section-label reveal">Branding</p>
           <div className="project-list">
             {brandingProjects.map((project, i) => (
               <ProjectRow

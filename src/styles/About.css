@@ -7,6 +7,8 @@
   grid-template-columns: minmax(240px, 35%) minmax(0, 1fr);
   gap: clamp(40px, 8vw, 120px);
   align-items: start;
+  position: relative;
+  z-index: 2;
 }
 .profile-left {
   width: auto;
@@ -142,4 +144,298 @@
   font-size: clamp(10px, 1vw, 14px);
   color: var(--subtext);
   white-space: nowrap;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 0.8s ease;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-0 {
+  transition-delay: 0s;
+}
+
+.delay-1 {
+  transition-delay: 0.15s;
+}
+
+.delay-2 {
+  transition-delay: 0.3s;
+}
+
+.delay-3 {
+  transition-delay: 0.45s;
+}
+
+/* ========================= */
+/* About Background Effect   */
+/* ========================= */
+
+#about {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    rgba(143, 169, 204, 0.18),
+    #f8fafd 120px
+  );
+}
+
+#about::before {
+  content: "";
+  position: absolute;
+
+  width: 900px;
+  height: 900px;
+
+  left: -350px;
+  bottom: -350px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(185, 175, 255, 0.22) 0%,
+    rgba(185, 175, 255, 0.12) 30%,
+    rgba(185, 175, 255, 0.04) 55%,
+    transparent 75%
+  );
+
+  filter: blur(80px);
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+#about::after {
+  content: "";
+  position: absolute;
+
+  width: 800px;
+  height: 800px;
+
+  right: -250px;
+  top: -180px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(120, 210, 255, 0.18) 0%,
+    rgba(120, 210, 255, 0.08) 35%,
+    transparent 70%
+  );
+
+  filter: blur(90px);
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+#about .inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* 내용이 배경 위에 오도록 */
+#about .inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* 왼쪽 아래 보라빛 성운 */
+.profile-wrap::before {
+  content: "";
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  left: -140px;
+  bottom: -120px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(190, 180, 255, 0.22),
+    transparent 70%
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 오른쪽 위 푸른 빛 */
+.profile-wrap::after {
+  content: "";
+  position: absolute;
+
+  width: 380px;
+  height: 380px;
+
+  right: -120px;
+  top: -60px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(130, 205, 255, 0.18),
+    transparent 70%
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/*  */
+.about-space {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.planet-sm {
+  position: absolute;
+
+  right: 180px;
+  top: 120px;
+
+  width: 55px;
+  height: 55px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(circle at 30% 30%, #fff, #dce8ff, #88a9e0);
+
+  animation: floatPlanet 4s ease-in-out infinite alternate;
+}
+.moon {
+  position: absolute;
+
+  right: 120px;
+  top: 290px;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+
+  background: #bfd4f5;
+
+  opacity: 0.7;
+}
+.cross {
+  position: absolute;
+
+  width: 12px;
+  height: 12px;
+
+  opacity: 0.55;
+
+  animation: twinkle 2s infinite alternate;
+}
+
+.cross::before,
+.cross::after {
+  content: "";
+
+  position: absolute;
+
+  background: #9fb8de;
+}
+
+.cross::before {
+  width: 2px;
+  height: 12px;
+  left: 5px;
+}
+
+.cross::after {
+  width: 12px;
+  height: 2px;
+  top: 5px;
+}
+.cross1 {
+  right: 360px;
+  top: 90px;
+}
+
+.cross2 {
+  right: 220px;
+  top: 420px;
+}
+
+.cross3 {
+  right: 90px;
+  bottom: 220px;
+}
+
+.cross4 {
+  right: 300px;
+  bottom: 80px;
+}
+.meteor-about {
+  position: absolute;
+
+  right: 220px;
+  bottom: 260px;
+
+  width: 120px;
+  height: 2px;
+
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.5),
+    white
+  );
+
+  transform: rotate(135deg);
+
+  animation: meteorAbout 6s linear infinite;
+}
+@keyframes floatPlanet {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes meteorAbout {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(135deg);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-280px, 280px) rotate(135deg);
+  }
 }
