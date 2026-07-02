@@ -80,17 +80,24 @@
   line-height: 1.5;
   margin-bottom: 30px;
 }
-
+.project-cta-wrap {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 0;
+}
 .project-cta {
-  text-align: center;
-  padding: 8px 12px;
+  padding: 7px 14px;
   border: 1px solid var(--p--main);
-  font-size: clamp(10px, 1vw, 14px);
-  color: var(--subtext);
-  white-space: nowrap;
+  color: var(--p--main);
+  background: transparent;
+  text-decoration: none;
+  font-size: clamp(11px, 0.9vw, 14px);
+  transition: 0.3s;
   cursor: pointer;
 }
 .project-cta:hover {
+  background: var(--p--main);
   color: #fff;
 }
 

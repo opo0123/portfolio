@@ -41,9 +41,26 @@ function ProjectRow({ project, reverse }) {
           <p className="project-description">{project.description}</p>
         )}
         {project.ctaLabel && (
-          <a className="project-cta">
-            {project.ctaLabel}
-          </a>
+          <div className="project-cta-wrap">
+            {(Array.isArray(project.ctaLabel)
+              ? project.ctaLabel
+              : [project.ctaLabel]
+            ).map((label, index) => (
+              <a
+                key={index}
+                href={
+                  Array.isArray(project.link)
+                    ? project.link[index]
+                    : project.link
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-cta"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
         )}
       </div>
     </div>
