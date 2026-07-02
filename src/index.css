@@ -46,7 +46,7 @@ body {
   --p--bg: rgba(248, 250, 253, 1);
 
   /* Text-size styles */
-  --main: clamp(50px, 4vw, 150px);
+  --main: clamp(50px, 8vw, 150px);
   --title: clamp(30px, 4vw, 60px);
   --subtitle: clamp(16px, 2vw, 26px);
   --title2: clamp(26px, 2vw, 45px);
