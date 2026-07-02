@@ -1,23 +1,25 @@
 @media (max-width: 900px) {
   .inner {
-    max-width: 90%;
+    width: 85%;
   }
-  .header {
-    padding: 0 24px;
-    box-sizing: border-box;
-  }
-
-  .header nav {
-    max-width: none;
-    gap: 20px;
-  }
-
   .header nav a {
-    font-size: clamp(12px, 2vw, 16px);
     letter-spacing: 1px;
-    white-space: nowrap;
   }
-  
+
+  /* hero */
+  .maintxt .job {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .name {
+    top: 60px;
+    left: 8px;
+  }
+  .scroll {
+    bottom: 30px;
+    right: 8px;
+  }
+  /* profile */
   .profile-right,
   .profile-item,
   .profile-content {
@@ -32,9 +34,8 @@
   .profile-content {
     overflow: hidden;
   }
-    .profile-wrap {
+  .profile-wrap {
     grid-template-columns: minmax(0, 1fr);
-  
   }
 
   .profile-left {
@@ -53,13 +54,40 @@
     min-width: 0;
   }
 }
+
 @media (max-width: 650px) {
   .inner {
-    width: 85%;
+    width: 80%;
+  }
+  .maintxt h1 {
+    letter-spacing: 5px !important;
+  }
+  .profile-wrap {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .profile-left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .profile-right {
+    grid-column: 1;
+    grid-row: 2;
   }
 }
+
 @media (max-width: 450px) {
   .inner {
-    width: 80%;
+    width: 75%;
+  }
+  .header nav {
+    justify-content: center !important;
+  }
+  .name {
+    left: -28px;
+  }
+  .scroll {
+    right: -18px;
   }
 }

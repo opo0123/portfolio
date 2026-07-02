@@ -3,7 +3,7 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  padding: 50px;
+  min-height: 100dvh; /* 모바일 주소창 대응 */
   display: flex;
   align-items: center;
   text-align: center;

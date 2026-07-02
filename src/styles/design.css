@@ -31,8 +31,11 @@
 }
 
 .project-row {
+  width: 100%;
   display: flex;
-  gap: 60px;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 70px;
 }
 
 .project-row.reverse {
@@ -97,14 +100,12 @@
 }
 .thumb-images {
   display: flex;
-  gap: 20px;
   align-items: flex-start;
 }
 
 .thumb-img {
   width: calc(50% - 10px);
   height: auto;
-  max-height: 700px;
   object-fit: contain;
   min-width: 0;
 }
