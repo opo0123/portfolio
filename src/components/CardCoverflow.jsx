@@ -124,17 +124,6 @@ export default function CardCoverflow() {
             &#8250;
           </button>
         </div>
-
-        <div className="cf-dots">
-          {CARDS.map((card, i) => (
-            <button
-              key={card.id}
-              className={"cf-dot" + (i === active ? " cf-dot-active" : "")}
-              onClick={() => setActive(i)}
-              aria-label={`${i + 1}번 카드로 이동`}
-            />
-          ))}
-        </div>
       </div>
     </div>
   );

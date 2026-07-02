@@ -14,6 +14,14 @@ const PROFILE = {
 export default function Footer() {
   return (
     <footer className="ft-wrap">
+      <div className="footer-bg">
+        <div className="footer-ground"></div>
+
+        <div className="footer-star star1"></div>
+        <div className="footer-star star2"></div>
+        <div className="footer-star star3"></div>
+        <div className="footer-star star4"></div>
+      </div>
       <div className="ft-card">
         {/* ---- Character image area — left as is, drop your art in here ----
             No width/height set on the <img> itself; sizing is fully

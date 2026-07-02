@@ -10,29 +10,107 @@
   padding: 40px 20px;
 
   background:
-    /* 위쪽 중앙 빛 */
     radial-gradient(
       ellipse at top,
       rgba(220, 245, 255, 0.35) 0%,
       rgba(180, 220, 255, 0.15) 25%,
       transparent 55%
     ),
-    /* 왼쪽 보라 글로우 */
     radial-gradient(
-        circle at left 20% top 30%,
-        rgba(183, 120, 255, 0.18),
-        transparent 45%
-      ),
-    /* 오른쪽 블루 글로우 */
+      circle at left 20% top 30%,
+      rgba(183, 120, 255, 0.18),
+      transparent 45%
+    ),
     radial-gradient(
-        circle at right 15% bottom 25%,
-        rgba(77, 220, 255, 0.18),
-        transparent 45%
-      ),
-    /* 기본 배경 */
+      circle at right 15% bottom 25%,
+      rgba(77, 220, 255, 0.18),
+      transparent 45%
+    ),
     linear-gradient(180deg, #7d99c7 0%, #7391c0 20%, #6f8ebf 55%, #6887b8 100%);
 
   color: #333;
+}
+
+.footer-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.footer-ground {
+  position: absolute;
+
+  left: 50%;
+  bottom: -520px;
+
+  transform: translateX(-50%);
+
+  width: 1700px;
+  height: 900px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(200, 220, 255, 0.12) 35%,
+    rgba(255, 255, 255, 0.05) 60%,
+    transparent 100%
+  );
+
+  filter: blur(2px);
+
+  opacity: 0.7;
+}
+
+.footer-star {
+  position: absolute;
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+  background: #fff;
+
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+
+  animation: footerStar 3.5s ease-in-out infinite;
+}
+
+.star1 {
+  left: 14%;
+  top: 20%;
+}
+
+.star2 {
+  left: 30%;
+  top: 35%;
+  animation-delay: 1s;
+}
+
+.star3 {
+  right: 24%;
+  top: 18%;
+  animation-delay: 2s;
+}
+
+.star4 {
+  right: 12%;
+  top: 40%;
+  animation-delay: 1.5s;
+}
+
+@keyframes footerStar {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
 }
 /* ---------- Card ---------- */
 .ft-card {
@@ -46,7 +124,6 @@
   border-radius: 18px;
   padding: 22px 26px 22px 22px;
   box-shadow: 0 14px 30px rgba(20, 26, 55, 0.18);
-  box-sizing: border-box;
 }
 
 /* ---------- Character portrait area (kept as-is / placeholder) ---------- */
